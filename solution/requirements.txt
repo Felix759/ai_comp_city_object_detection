@@ -1,0 +1,11 @@
+# 注意：torch/torchvision 必须先从 cu126 源装（匹配你的 RTX4060 / 驱动 560.94 / CUDA 12.6）
+# 先执行:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
+# 再执行:
+#   pip install -r requirements.txt
+
+ultralytics>=8.4.0
+opencv-python
+numpy
+pyyaml
+tqdm

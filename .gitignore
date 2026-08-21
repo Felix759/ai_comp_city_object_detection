@@ -1,0 +1,14 @@
+# Large generated data
+processed/
+
+# Model weights
+*.pt
+*.onnx
+*.pth
+
+# Outputs / runs
+runs/
+
+# Python
+__pycache__/
+*.pyc

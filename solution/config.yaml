@@ -1,0 +1,50 @@
+# ============================================================
+# 面向城市场景的视觉多模态目标检测 —— 全局配置
+# 修改本文件后无需改代码
+# ============================================================
+
+# ---------- 路径 ----------
+root: "D:/ai_comp"
+train_root: "D:/ai_comp/初赛数据集-面向城市场景的多模态目标检测/训练集/AIC2026_Train_2000"
+test_root:  "D:/ai_comp/初赛数据集-面向城市场景的多模态目标检测/测试集/AIC2026_PHASE_1_1000"
+processed_dir:  "D:/ai_comp/processed"      # 预处理输出（新目录，不改训练集）
+submission_dir: "D:/ai_comp/submission"     # 提交文件输出
+weights_dir:    "D:/ai_comp/runs"           # 权重/日志输出
+
+# ---------- 类别（顺序必须与官网一致，0-11） ----------
+names:
+  - pedestrian
+  - people
+  - bicycle
+  - car
+  - van
+  - truck
+  - tricycle
+  - awning-tricycle
+  - bus
+  - motor
+  - barrier
+  - others
+
+# ---------- 预处理 ----------
+val_ratio: 0.1            # 训练/验证划分比例
+seed: 42                  # 随机种子
+depth_percentile: [1.0, 99.0]   # 深度图归一化的百分位截断
+infrared_stretch: true    # 红外做对比度拉伸
+
+# ---------- 训练 ----------
+model: "yolov8s"          # 可选 yolov8n / yolov8s / yolov8m
+imgsz: 640                # 输入尺寸（小目标多，可试 1280）
+epochs: 120
+batch: 16                 # 显存不足就调小（8G 卡建议 8-16）
+mosaic_prob: 0.5          # Mosaic 四图拼贴增强概率（0 关）
+copy_paste_prob: 0.2      # Copy-Paste 粘贴增强概率（仅作用于 RGB，0 关）
+workers: 4
+lr0: 0.01
+pretrained: true          # 加载 ImageNet/COCO 预训练权重再改通道
+device: 0                 # 0 表示 GPU
+resume: false              # 是否从上次中断的 last.pt 续训
+
+# ---------- 推理 ----------
+conf_thr: 0.001           # NMS 前置信度阈值（越低召回越高，配合 mAP 建议低）
+iou_thr: 0.7              # NMS 的 IoU 阈值
